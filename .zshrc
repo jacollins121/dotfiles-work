@@ -48,6 +48,22 @@ alias oc='opencode'
 alias timecard="python3 ~/repos/doi/scripts/timekeeper/timecard.py"
 alias tc="python3 ~/repos/doi/scripts/timekeeper/timecard.py"
 
+# TFD API key (used by the opencode tennex-model-discovery plugin).
+# Stored in macOS Keychain, never in this file. Keys expire every 30 days.
+# To set or rotate the key, run:
+#   tfd-rotate
+# or manually:
+#   security add-generic-password -a "$USER" -s TFD_API_KEY -U -w   # prompts for the key (hidden)
+#   source ~/.zshrc
+#   opencode service restart
+export TFD_API_KEY="$(security find-generic-password -s TFD_API_KEY -w 2>/dev/null)"
+tfd-rotate() {
+  security add-generic-password -a "$USER" -s TFD_API_KEY -U -w || return 1
+  export TFD_API_KEY="$(security find-generic-password -s TFD_API_KEY -w)"
+  opencode service restart
+  echo "TFD_API_KEY rotated"
+}
+
 # Env vars
 export YSU_MESSAGE_POSITION="after"
 export GOROOT=/opt/homebrew/Cellar/go
