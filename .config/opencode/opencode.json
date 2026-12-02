@@ -3,14 +3,6 @@
   "plugins": [
     "@saic-labs/tennex-model-discovery@2.0.0"
   ],
-  "plugin": [
-    "@saic-labs/tennex-model-discovery@2.0.0"
-  ],
-  "disabled_providers": [
-    "opencode",
-    "amazon-bedrock"
-  ],
-  "small_model": "tennex-gpt/bedrock-gpt-5.6-luna",
   "share": "disabled",
   "lsp": true,
   "compaction": {

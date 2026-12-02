@@ -62,6 +62,7 @@ tfd-rotate() {
   export TFD_API_KEY="$(security find-generic-password -s TFD_API_KEY -w)"
   opencode service restart
   echo "TFD_API_KEY rotated"
+  source ~/.zshrc
 }
 
 # Env vars
